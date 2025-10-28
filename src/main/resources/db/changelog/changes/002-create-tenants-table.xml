@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="002-create-tenants-table" author="lucas">
+        <createTable tableName="tenants">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="uuid" type="UUID">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="nome" type="VARCHAR(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ativo" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+            <column name="data_criacao" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="data_atualizacao" type="TIMESTAMP"/>
+        </createTable>
+
+        <createIndex tableName="tenants" indexName="idx_tenants_uuid">
+            <column name="uuid"/>
+        </createIndex>
+
+        <createIndex tableName="tenants" indexName="idx_tenants_ativo">
+            <column name="ativo"/>
+        </createIndex>
+
+        <addDefaultValue
+                tableName="tenants"
+                columnName="ativo"
+                defaultValueBoolean="true"/>
+    </changeSet>
+
+</databaseChangeLog>
+
+

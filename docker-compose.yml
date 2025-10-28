@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: plano-saude-postgres
+    environment:
+      POSTGRES_DB: planosaude
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - plano-saude-network
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: plano-saude-app
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DATABASE_URL: jdbc:postgresql://postgres:5432/planosaude
+      DATABASE_USERNAME: postgres
+      DATABASE_PASSWORD: postgres
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    networks:
+      - plano-saude-network
+
+volumes:
+  postgres_data:
+
+networks:
+  plano-saude-network:
+    driver: bridge
+

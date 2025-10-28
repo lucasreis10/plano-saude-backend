@@ -1,0 +1,14 @@
+.gradle
+build/
+!build/libs/*.jar
+.idea
+*.iml
+*.iws
+*.ipr
+out/
+.DS_Store
+*.log
+logs/
+.vscode/
+*.class
+
